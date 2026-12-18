@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "sensor": {
+      "wind_gust": {
+        "default": "mdi:weather-windy"
+      },
+      "wind_speed_min": {
+        "default": "mdi:weather-windy-variant"
+      },
+      "wind_direction_cardinal": {
+        "default": "mdi:compass-outline"
+      },
+      "daily_max_temperature": {
+        "default": "mdi:thermometer-chevron-up"
+      },
+      "daily_min_temperature": {
+        "default": "mdi:thermometer-chevron-down"
+      },
+      "battery_voltage": {
+        "default": "mdi:battery"
+      },
+      "last_update": {
+        "default": "mdi:clock-outline"
+      }
+    }
+  }
+}

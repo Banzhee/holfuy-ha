@@ -1,0 +1,162 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Holfuy",
+        "description": "Enter your Holfuy API key to read live data from the stations it gives access to. Leave it empty to use Holfuy's free API, which has averaged data for public stations only.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The API password you got from Holfuy. Optional."
+        }
+      },
+      "stations": {
+        "title": "Choose stations",
+        "description": "Choose the stations to monitor, or type their IDs. A station's ID is the number at the end of its page address on holfuy.com: for holfuy.com/en/weather/101 it is 101. You can add more stations later.",
+        "data": {
+          "stations": "Stations"
+        },
+        "data_description": {
+          "stations": "Separate several station IDs with commas, for example 101, 1033."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Holfuy API key rejected",
+        "description": "Holfuy no longer accepts the API key for {title}. Enter a valid key.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change API key",
+        "description": "Add, change or remove the Holfuy API key. Public stations that the new key gives access to are switched to live data.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Leave empty to use the free API. That only works when every station is public."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Holfuy rejected the API key.",
+      "cannot_connect": "Could not connect to Holfuy.",
+      "unknown": "Unexpected error.",
+      "key_in_use": "Another Holfuy entry already uses this API key.",
+      "public_in_use": "Another Holfuy entry already uses the free API.",
+      "api_key_required": "Some stations are read with the API key, so it can't be removed.",
+      "no_stations": "Choose at least one station.",
+      "invalid_station_id": "\"{station_id}\" is not a station ID. Station IDs are numbers, like 101.",
+      "station_already_configured": "Station {station_id} is already set up.",
+      "station_not_found": "Station {station_id} is not a public Holfuy station. Private stations need an API key that has access to them.",
+      "station_no_access": "Your API key has no access to station {station_id}, and it is not a public station.",
+      "station_api_disabled": "The owner of station {station_id} has turned off API access to it."
+    },
+    "abort": {
+      "already_configured": "This API key is already set up.",
+      "public_already_configured": "Holfuy without an API key is already set up. Add stations to that entry instead."
+    }
+  },
+  "config_subentries": {
+    "station": {
+      "initiate_flow": {
+        "user": "Add station"
+      },
+      "entry_type": "Station",
+      "step": {
+        "user": {
+          "title": "Add a Holfuy station",
+          "description": "Choose a station, or type its ID. A station's ID is the number at the end of its page address on holfuy.com: for holfuy.com/en/weather/101 it is 101.",
+          "data": {
+            "station_id": "Station"
+          },
+          "data_description": {
+            "station_id": "A station ID, or the station's address on holfuy.com."
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Holfuy rejected the API key.",
+        "cannot_connect": "Could not connect to Holfuy.",
+        "unknown": "Unexpected error.",
+        "one_station": "Enter one station. Add more stations one at a time.",
+        "invalid_station_id": "\"{station_id}\" is not a station ID. Station IDs are numbers, like 101.",
+        "station_already_configured": "Station {station_id} is already set up.",
+        "station_not_found": "Station {station_id} is not a public Holfuy station. Private stations need an API key that has access to them.",
+        "station_no_access": "Your API key has no access to station {station_id}, and it is not a public station.",
+        "station_api_disabled": "The owner of station {station_id} has turned off API access to it."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Holfuy options",
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "How often to fetch new data, in seconds. Holfuy allows at most one request per minute."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "wind_gust": {
+        "name": "Wind gust"
+      },
+      "wind_speed_min": {
+        "name": "Minimum wind speed"
+      },
+      "wind_direction_cardinal": {
+        "name": "Wind direction compass",
+        "state": {
+          "n": "N",
+          "nne": "NNE",
+          "ne": "NE",
+          "ene": "ENE",
+          "e": "E",
+          "ese": "ESE",
+          "se": "SE",
+          "sse": "SSE",
+          "s": "S",
+          "ssw": "SSW",
+          "sw": "SW",
+          "wsw": "WSW",
+          "w": "W",
+          "wnw": "WNW",
+          "nw": "NW",
+          "nnw": "NNW"
+        }
+      },
+      "rain": {
+        "name": "Rain"
+      },
+      "daily_max_temperature": {
+        "name": "Today's maximum temperature"
+      },
+      "daily_min_temperature": {
+        "name": "Today's minimum temperature"
+      },
+      "daily_rain": {
+        "name": "Rain today"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "last_update": {
+        "name": "Last reading"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Holfuy rejected the API key."
+    },
+    "update_failed": {
+      "message": "Error fetching data from Holfuy: {error}"
+    }
+  }
+}
