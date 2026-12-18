@@ -1,0 +1,162 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Koble til Holfuy",
+        "description": "Skriv inn Holfuy-API-nøkkelen din for å hente sanntidsdata fra stasjonene den gir tilgang til. La feltet stå tomt for å bruke Holfuys gratis-API, som bare har gjennomsnittsdata for offentlige stasjoner.",
+        "data": {
+          "api_key": "API-nøkkel"
+        },
+        "data_description": {
+          "api_key": "API-passordet du har fått fra Holfuy. Valgfritt."
+        }
+      },
+      "stations": {
+        "title": "Velg stasjoner",
+        "description": "Velg stasjonene du vil følge, eller skriv inn ID-ene deres. ID-en til en stasjon er tallet til slutt i adressen til stasjonssiden på holfuy.com: for holfuy.com/en/weather/101 er den 101. Du kan legge til flere stasjoner senere.",
+        "data": {
+          "stations": "Stasjoner"
+        },
+        "data_description": {
+          "stations": "Skill flere stasjons-ID-er med komma, for eksempel 101, 1033."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Holfuy avviste API-nøkkelen",
+        "description": "Holfuy godtar ikke lenger API-nøkkelen for {title}. Skriv inn en gyldig nøkkel.",
+        "data": {
+          "api_key": "API-nøkkel"
+        }
+      },
+      "reconfigure": {
+        "title": "Endre API-nøkkel",
+        "description": "Legg til, bytt eller fjern Holfuy-API-nøkkelen. Offentlige stasjoner som den nye nøkkelen gir tilgang til, går over til sanntidsdata.",
+        "data": {
+          "api_key": "API-nøkkel"
+        },
+        "data_description": {
+          "api_key": "La feltet stå tomt for å bruke gratis-API-et. Det fungerer bare når alle stasjonene er offentlige."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Holfuy avviste API-nøkkelen.",
+      "cannot_connect": "Kunne ikke koble til Holfuy.",
+      "unknown": "Uventet feil.",
+      "key_in_use": "En annen Holfuy-oppføring bruker allerede denne API-nøkkelen.",
+      "public_in_use": "En annen Holfuy-oppføring bruker allerede gratis-API-et.",
+      "api_key_required": "Noen stasjoner hentes med API-nøkkelen, så den kan ikke fjernes.",
+      "no_stations": "Velg minst én stasjon.",
+      "invalid_station_id": "«{station_id}» er ikke en stasjons-ID. Stasjons-ID-er er tall, for eksempel 101.",
+      "station_already_configured": "Stasjon {station_id} er allerede satt opp.",
+      "station_not_found": "Stasjon {station_id} er ikke en offentlig Holfuy-stasjon. Private stasjoner krever en API-nøkkel med tilgang til dem.",
+      "station_no_access": "API-nøkkelen din har ikke tilgang til stasjon {station_id}, og stasjonen er ikke offentlig.",
+      "station_api_disabled": "Eieren av stasjon {station_id} har slått av API-tilgangen til den."
+    },
+    "abort": {
+      "already_configured": "Denne API-nøkkelen er allerede satt opp.",
+      "public_already_configured": "Holfuy uten API-nøkkel er allerede satt opp. Legg heller til stasjoner i den oppføringen."
+    }
+  },
+  "config_subentries": {
+    "station": {
+      "initiate_flow": {
+        "user": "Legg til stasjon"
+      },
+      "entry_type": "Stasjon",
+      "step": {
+        "user": {
+          "title": "Legg til en Holfuy-stasjon",
+          "description": "Velg en stasjon, eller skriv inn ID-en. ID-en til en stasjon er tallet til slutt i adressen til stasjonssiden på holfuy.com: for holfuy.com/en/weather/101 er den 101.",
+          "data": {
+            "station_id": "Stasjon"
+          },
+          "data_description": {
+            "station_id": "En stasjons-ID, eller adressen til stasjonen på holfuy.com."
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Holfuy avviste API-nøkkelen.",
+        "cannot_connect": "Kunne ikke koble til Holfuy.",
+        "unknown": "Uventet feil.",
+        "one_station": "Skriv inn én stasjon. Legg til flere stasjoner én om gangen.",
+        "invalid_station_id": "«{station_id}» er ikke en stasjons-ID. Stasjons-ID-er er tall, for eksempel 101.",
+        "station_already_configured": "Stasjon {station_id} er allerede satt opp.",
+        "station_not_found": "Stasjon {station_id} er ikke en offentlig Holfuy-stasjon. Private stasjoner krever en API-nøkkel med tilgang til dem.",
+        "station_no_access": "API-nøkkelen din har ikke tilgang til stasjon {station_id}, og stasjonen er ikke offentlig.",
+        "station_api_disabled": "Eieren av stasjon {station_id} har slått av API-tilgangen til den."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Holfuy-innstillinger",
+        "data": {
+          "scan_interval": "Oppdateringsintervall"
+        },
+        "data_description": {
+          "scan_interval": "Hvor ofte nye data hentes, i sekunder. Holfuy tillater høyst én forespørsel i minuttet."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "wind_gust": {
+        "name": "Vindkast"
+      },
+      "wind_speed_min": {
+        "name": "Laveste vindhastighet"
+      },
+      "wind_direction_cardinal": {
+        "name": "Vindretning (kompass)",
+        "state": {
+          "n": "N",
+          "nne": "NNØ",
+          "ne": "NØ",
+          "ene": "ØNØ",
+          "e": "Ø",
+          "ese": "ØSØ",
+          "se": "SØ",
+          "sse": "SSØ",
+          "s": "S",
+          "ssw": "SSV",
+          "sw": "SV",
+          "wsw": "VSV",
+          "w": "V",
+          "wnw": "VNV",
+          "nw": "NV",
+          "nnw": "NNV"
+        }
+      },
+      "rain": {
+        "name": "Nedbør"
+      },
+      "daily_max_temperature": {
+        "name": "Dagens høyeste temperatur"
+      },
+      "daily_min_temperature": {
+        "name": "Dagens laveste temperatur"
+      },
+      "daily_rain": {
+        "name": "Nedbør i dag"
+      },
+      "battery_voltage": {
+        "name": "Batterispenning"
+      },
+      "last_update": {
+        "name": "Siste måling"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Holfuy avviste API-nøkkelen."
+    },
+    "update_failed": {
+      "message": "Feil ved henting av data fra Holfuy: {error}"
+    }
+  }
+}

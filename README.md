@@ -95,6 +95,13 @@ icon, and change **Unit of measurement**.
 When a station stops sending data, its sensors become unavailable until it
 reports again.
 
+## Languages
+
+The setup screens and sensor names are available in English and Norwegian
+Bokmål. Home Assistant picks the language from your profile and system
+settings. Sensor names such as wind speed, temperature and humidity come from
+Home Assistant itself, so they follow its own translations.
+
 ## Notes
 
 - **Attribution.** Holfuy's API terms ask that Holfuy is named as the data
